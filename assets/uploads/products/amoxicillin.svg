@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#f8f9fa"/>
+  <rect x="50" y="40" width="300" height="220" rx="20" fill="#198754" opacity="0.15"/>
+  <circle cx="200" cy="120" r="50" fill="#198754" opacity="0.8"/>
+  <text x="200" y="128" text-anchor="middle" fill="white" font-family="Arial" font-size="18" font-weight="bold">Amox</text>
+  <text x="200" y="220" text-anchor="middle" fill="#333" font-family="Arial" font-size="16">MediQuick</text>
+</svg>

@@ -1,0 +1,2 @@
+# Deny web access to OTP log and other storage files
+Require all denied
