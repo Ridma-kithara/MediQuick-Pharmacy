@@ -200,7 +200,7 @@ There is no automated test suite in this coursework repository. Manual smoke che
 - All dynamic output is escaped with `htmlspecialchars()`; SQL inputs use `mysqli_real_escape_string()` and integer casts.
 - Uploaded prescriptions are validated by extension and detected MIME type, stored under random file names, and placed in an upload directory that is blocked from executing scripts by `assets/uploads/.htaccess`.
 - `storage/` is denied from the web by `storage/.htaccess`; OTP logging is disabled unless `MEDIQUICK_DEV_MODE=1`.
-- A file named `storage/otp_log.txt` containing a personal email address and a 6-digit OTP was previously committed here. It was removed from the current tree **and from every commit in this repository's history**; it is now git-ignored. That OTP must be treated as compromised and was not valid after its 10-minute window.
+- A file named `storage/otp_log.txt` containing a personal email address and a 6-digit OTP was previously committed here. It was removed from the current tree **and from every commit in this repository's rewritten history** (force-pushed on 24 Dec 2026); it is now git-ignored. **GitHub may still keep the old unreachable commits/objects reachable by their old commit SHAs or in cached views for a period after a force-push** — contact GitHub Support if immediate purging is required. The OTP was valid for only 10 minutes and must be treated as compromised.
 - This is a coursework application: it has **no CSRF tokens** on forms, no rate limiting on login/OTP attempts beyond a 30-second resend pause on the verification page, and card details are never sent to a real payment gateway (they are only validated client side and discarded server side).
 
 ## Known limitations
