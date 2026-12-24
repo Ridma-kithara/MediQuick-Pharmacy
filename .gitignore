@@ -1,0 +1,21 @@
+# Runtime / sensitive storage (keep the directory and Apache deny rule)
+storage/*
+!storage/.gitkeep
+!storage/.htaccess
+
+# Uploaded prescriptions are personal data - never commit them
+assets/uploads/prescriptions/*
+!assets/uploads/prescriptions/.gitkeep
+
+# Logs, local configuration and secrets
+*.log
+.env
+.env.*
+!.env.example
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/

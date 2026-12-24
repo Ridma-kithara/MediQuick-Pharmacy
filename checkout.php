@@ -85,15 +85,35 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $error = "Prescription file is required.";
                 $stock_ok = false;
             } else {
-                $allowed = ['image/jpeg', 'image/png', 'image/jpg', 'application/pdf'];
-                if (!in_array($_FILES['prescription']['type'], $allowed)) {
-                    $error = "Only JPG, PNG or PDF allowed.";
+                $allowed = [
+                    'image/jpeg' => 'jpg',
+                    'image/png'  => 'png',
+                    'application/pdf' => 'pdf',
+                ];
+                $ext = strtolower(pathinfo($_FILES['prescription']['name'], PATHINFO_EXTENSION));
+                $allowed_ext = ['jpg', 'jpeg', 'png', 'pdf'];
+                $detected_mime = '';
+                if (function_exists('finfo_open')) {
+                    $finfo = finfo_open(FILEINFO_MIME_TYPE);
+                    if ($finfo) {
+                        $detected_mime = (string)finfo_file($finfo, $_FILES['prescription']['tmp_name']);
+                        finfo_close($finfo);
+                    }
+                }
+                if (!in_array($ext, $allowed_ext, true)
+                    || ($detected_mime !== '' && !isset($allowed[$detected_mime]))
+                    || !is_uploaded_file($_FILES['prescription']['tmp_name'])) {
+                    $error = "Only JPG, PNG or PDF files are allowed.";
                     $stock_ok = false;
                 } else {
-                    $ext = pathinfo($_FILES['prescription']['name'], PATHINFO_EXTENSION);
-                    $filename = "rx_" . $user_id . "_" . time() . "." . $ext;
+                    $upload_dir = __DIR__ . "/assets/uploads/prescriptions";
+                    if (!is_dir($upload_dir)) {
+                        @mkdir($upload_dir, 0755, true);
+                    }
+                    $safe_ext = $ext === 'jpeg' ? 'jpg' : $ext;
+                    $filename = "rx_" . $user_id . "_" . bin2hex(random_bytes(8)) . "." . $safe_ext;
                     $dest = "assets/uploads/prescriptions/" . $filename;
-                    if (move_uploaded_file($_FILES['prescription']['tmp_name'], $dest)) {
+                    if (move_uploaded_file($_FILES['prescription']['tmp_name'], $upload_dir . "/" . $filename)) {
                         $safe_notes = mysqli_real_escape_string($conn, $notes);
                         mysqli_query($conn, "INSERT INTO prescriptions (user_id, file_path, notes) VALUES ($user_id, '$dest', '$safe_notes')");
                         $prescription_id = mysqli_insert_id($conn);

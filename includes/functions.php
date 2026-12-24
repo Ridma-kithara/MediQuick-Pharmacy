@@ -16,14 +16,15 @@ function clean_input($data)
 // Create a random 6-digit OTP code (e.g. 042917)
 function generate_otp()
 {
-    $number = rand(0, 999999);
+    $number = random_int(0, 999999);
     $code = str_pad($number, 6, "0", STR_PAD_LEFT);
     return $code;
 }
 
-// DEV_MODE = true means OTP is also saved to storage/otp_log.txt
-// so we can test without real email on XAMPP
-define("DEV_MODE", true);
+// DEV_MODE is opt-in for local testing only: set MEDIQUICK_DEV_MODE=1 in the
+// web server environment to write OTP codes to storage/otp_log.txt (git-ignored
+// and denied by storage/.htaccess). Never enable this in production.
+define("DEV_MODE", getenv("MEDIQUICK_DEV_MODE") === "1");
 
 // Send OTP email (and log to file in DEV_MODE)
 function send_otp_email($to_email, $to_name, $otp_code)
@@ -38,13 +39,14 @@ function send_otp_email($to_email, $to_name, $otp_code)
     // Try to send real email (may fail on local XAMPP)
     @mail($to_email, $subject, $message, $headers);
 
-    // For local testing: write OTP to a file
+    // For local testing only (never enabled in production by default)
     if (DEV_MODE) {
         $log_dir = __DIR__ . "/../storage";
         if (!is_dir($log_dir)) {
             @mkdir($log_dir, 0755, true);
         }
-        $line = date("Y-m-d H:i:s") . " | " . $to_email . " | OTP: " . $otp_code . "\n";
+        // Do not store the recipient address in the log file.
+        $line = date("Y-m-d H:i:s") . " | OTP: " . $otp_code . "\n";
         @file_put_contents($log_dir . "/otp_log.txt", $line, FILE_APPEND);
     }
 }

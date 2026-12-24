@@ -130,8 +130,8 @@ require_once "includes/header.php";
 
         <?php if (DEV_MODE) { ?>
         <div class="alert alert-secondary mt-3 small mb-0">
-            <strong>Local testing:</strong> Open file
-            <code>storage/otp_log.txt</code> to see the OTP code.
+            <strong>Local testing:</strong> when <code>MEDIQUICK_DEV_MODE=1</code> is set,
+            the OTP is written to the git-ignored, web-denied file <code>storage/otp_log.txt</code>.
             (It is not shown on this page for security.)
         </div>
         <?php } ?>

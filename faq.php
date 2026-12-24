@@ -25,7 +25,7 @@ $faqs = array(
     ),
     array(
         "q" => "How do I receive the login OTP?",
-        "a" => "After login or sign up, a 6-digit code is sent to your email. On local XAMPP testing, check the file storage/otp_log.txt."
+        "a" => "After login or sign up, a 6-digit code is sent to your email. For local XAMPP testing only, set MEDIQUICK_DEV_MODE=1 and check the git-ignored storage/otp_log.txt file."
     ),
     array(
         "q" => "What payment methods are available?",
